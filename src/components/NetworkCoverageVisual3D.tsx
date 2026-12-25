@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent } from 'react';
 import * as THREE from 'three';
-import { Plane, Ship, TrainFront, Truck } from 'lucide-react';
+import { MousePointer2, Plane, Ship, TrainFront, Truck } from 'lucide-react';
 
 const EARTH_TEXTURE = '/images/earth-blue-marble.png';
 const globeHubs = [
@@ -56,6 +56,7 @@ function greatCirclePoints(start: THREE.Vector3, end: THREE.Vector3) {
 export function NetworkCoverageVisual3D() {
   const stageRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<GlobeScene | null>(null);
+  const dragRef = useRef<{ pointerId: number; x: number; y: number } | null>(null);
   const [visible, setVisible] = useState(false);
   const [motionEnabled, setMotionEnabled] = useState(true);
   const [webglAvailable, setWebglAvailable] = useState(true);
@@ -226,8 +227,10 @@ export function NetworkCoverageVisual3D() {
     const render = (now: number) => {
       const delta = Math.min((now - previous) / 1000, 0.05);
       previous = now;
-      if (motionEnabled) {
+      if (motionEnabled && !dragRef.current) {
         current.globe.rotation.y += delta * (Math.PI * 2 / 84);
+      }
+      if (motionEnabled) {
         current.links.forEach((link) => {
           const index = link.userData.routeIndex as number;
           const pointCount = link.userData.routePointCount as number;
@@ -247,13 +250,51 @@ export function NetworkCoverageVisual3D() {
     return () => cancelAnimationFrame(frame);
   }, [visible, motionEnabled, webglAvailable]);
 
-  return <div className={`coverage-globe-panel ${visible ? 'is-visible' : ''}`} role="img" aria-label="Three-dimensional NASA Blue Marble Earth with illustrative global hub connections and air, ocean, road and rail transport icons">
+  const onGlobePointerDown = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (event.pointerType === 'mouse' && event.button !== 0) return;
+    dragRef.current = { pointerId: event.pointerId, x: event.clientX, y: event.clientY };
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.currentTarget.classList.add('is-dragging');
+  };
+
+  const onGlobePointerMove = (event: ReactPointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current;
+    const current = sceneRef.current;
+    if (!drag || drag.pointerId !== event.pointerId || !current) return;
+    const dx = event.clientX - drag.x;
+    const dy = event.clientY - drag.y;
+    dragRef.current = { pointerId: drag.pointerId, x: event.clientX, y: event.clientY };
+    current.globe.rotation.y += dx * 0.008;
+    current.globe.rotation.x += dy * 0.006;
+  };
+
+  const stopGlobeDrag = (event: ReactPointerEvent<HTMLDivElement>) => {
+    if (dragRef.current?.pointerId !== event.pointerId) return;
+    dragRef.current = null;
+    event.currentTarget.classList.remove('is-dragging');
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+  };
+
+  const onGlobeKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
+    const current = sceneRef.current;
+    if (!current) return;
+    const step = 0.12;
+    if (event.key === 'ArrowLeft') current.globe.rotation.y -= step;
+    else if (event.key === 'ArrowRight') current.globe.rotation.y += step;
+    else if (event.key === 'ArrowUp') current.globe.rotation.x -= step;
+    else if (event.key === 'ArrowDown') current.globe.rotation.x += step;
+    else return;
+    event.preventDefault();
+  };
+
+  return <div className={`coverage-globe-panel ${visible ? 'is-visible' : ''}`} role="group" aria-label="Interactive three-dimensional globe with illustrative logistics connections">
     <div className="coverage-globe-heading"><span>GLOBAL LOGISTICS NETWORK</span><i><b /> CONNECTED HUBS</i></div>
-    <div ref={stageRef} className="coverage-globe-stage" aria-hidden="true" />
+    <div ref={stageRef} className="coverage-globe-stage" aria-label="Drag to rotate the globe. Use the arrow keys when focused." tabIndex={0} onPointerDown={onGlobePointerDown} onPointerMove={onGlobePointerMove} onPointerUp={stopGlobeDrag} onPointerCancel={stopGlobeDrag} onLostPointerCapture={stopGlobeDrag} onKeyDown={onGlobeKeyDown} />
     {!webglAvailable && <div className="globe-static-fallback" aria-hidden="true"><span>3D globe preview unavailable</span></div>}
     <div className="globe-mode mode-plane" title="Air Freight" aria-label="Air Freight"><Plane /></div>
     <div className="globe-mode mode-ship" title="Ocean Freight" aria-label="Ocean Freight"><Ship /></div>
     <div className="globe-mode mode-truck" title="Road Transport" aria-label="Road Transport"><Truck /></div>
     <div className="globe-mode mode-rail" title="Rail Transport" aria-label="Rail Transport"><TrainFront /></div>
+    <div className="globe-drag-hint" aria-hidden="true"><MousePointer2 size={12} /><span>Drag to rotate</span></div>
   </div>;
 }
