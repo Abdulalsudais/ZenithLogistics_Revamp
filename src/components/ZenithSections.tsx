@@ -23,7 +23,7 @@ import { HeroFlow } from "./HeroFlow";
 import { FestivalMotionLayer } from "./FestivalMotionLayer";
 import { QuoteForm } from "./QuoteForm";
 import { OfficeMap } from "./OfficeMap";
-import { NetworkCoverageVisual } from "./NetworkCoverageVisual";
+import { NetworkCoverageVisualLazy as NetworkCoverageVisual } from "./NetworkCoverageVisualLazy";
 import type { FestivalThemePreview } from "../hooks/useFestivalTheme";
 import type { FestivalThemeId } from "../config/festivalCalendar";
 
