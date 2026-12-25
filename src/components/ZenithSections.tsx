@@ -1,13 +1,16 @@
+import { useEffect, useRef } from "react";
 import {
   ArrowRight,
   ArrowUpRight,
   Check,
   Mail,
   MapPin,
+  Menu,
   Moon,
   PackageCheck,
   Phone,
   ChevronDown,
+  X,
   Sun,
 } from "lucide-react";
 import {
@@ -44,11 +47,24 @@ export function ZenithNavbar({
   colorMode: 'light' | 'dark';
   onToggleColorMode: () => void;
 }) {
+  const navRef = useRef<HTMLElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const wasOpen = useRef(false);
+
+  useEffect(() => {
+    if (mobileNavOpen) navRef.current?.querySelector<HTMLAnchorElement>("a")?.focus();
+    else if (wasOpen.current) menuButtonRef.current?.focus();
+    wasOpen.current = mobileNavOpen;
+  }, [mobileNavOpen]);
+
   return (
     <header className="navbar">
+      {mobileNavOpen && <button className="nav-backdrop" type="button" aria-label="Close navigation menu" onClick={() => setMobileNavOpen(false)} />}
       <div className="container nav-inner">
         <Brand />
         <nav
+          ref={navRef}
+          id="primary-navigation"
           className={"nav-links " + (mobileNavOpen ? "nav-links-open" : "")}
           aria-label="Main navigation"
         >
@@ -75,6 +91,24 @@ export function ZenithNavbar({
               {item}
             </a>
           ))}
+          <div className="mobile-nav-settings">
+            <label className="theme-preview-control">
+              <span>Festival preview</span>
+              <select aria-label="Preview festival theme" value={themePreview} onChange={(event) => setThemePreview(event.target.value as FestivalThemePreview)}>
+                <option value="default">Default theme</option>
+                <option value="automatic">Automatic by date</option>
+                <optgroup label="Festival previews">
+                  <option value="diwali">Diwali</option><option value="holi">Holi</option><option value="independence">Independence Day</option>
+                  <option value="republic">Republic Day</option><option value="ramadan">Ramadan</option><option value="eid-fitr">Eid al-Fitr</option>
+                  <option value="eid-adha">Eid al-Adha / Bakrid</option><option value="pongal">Pongal</option><option value="christmas">Christmas</option>
+                </optgroup>
+              </select>
+            </label>
+            <button className="theme-mode-toggle" type="button" onClick={onToggleColorMode} aria-label={`Switch to ${colorMode === 'dark' ? 'light' : 'dark'} mode`} aria-pressed={colorMode === 'dark'}>
+              {colorMode === 'dark' ? <Sun size={16} aria-hidden="true" /> : <Moon size={16} aria-hidden="true" />}
+              <span>{colorMode === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}</span>
+            </button>
+          </div>
         </nav>
         <div className="nav-actions">
           <label className="theme-preview-control">
@@ -106,11 +140,15 @@ export function ZenithNavbar({
             Request a Quote <ArrowUpRight size={15} />
           </button>
           <button
+            ref={menuButtonRef}
             className="menu-button"
             onClick={() => setMobileNavOpen(!mobileNavOpen)}
             aria-label={mobileNavOpen ? "Close navigation" : "Open navigation"}
+            aria-expanded={mobileNavOpen}
+            aria-controls="primary-navigation"
+            type="button"
           >
-            {mobileNavOpen ? "×" : "☰"}
+            {mobileNavOpen ? <X size={22} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
           </button>
         </div>
       </div>

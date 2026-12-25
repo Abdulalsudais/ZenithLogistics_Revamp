@@ -27,6 +27,20 @@ export default function App() {
     try { localStorage.setItem('zenith-color-mode', colorMode); } catch { /* Theme remains active for this page session. */ }
   }, [colorMode]);
 
+  useEffect(() => {
+    if (!mobileNavOpen) return;
+    const previousOverflow = document.body.style.overflow;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setMobileNavOpen(false);
+    };
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', closeOnEscape);
+    };
+  }, [mobileNavOpen]);
+
   const goToQuote = (service = '') => {
     if (service) setSelectedService(service);
     document.getElementById('quote')?.scrollIntoView({ behavior: 'smooth' });
