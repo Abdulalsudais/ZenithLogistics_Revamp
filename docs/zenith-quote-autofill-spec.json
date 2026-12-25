@@ -1,0 +1,66 @@
+{
+  "formId": "zenith-quote",
+  "wrapperSelector": "#zenith-quote-form[data-autofill-form=\"zenith-quote\"]",
+  "framework": "React controlled inputs; update through visible controls and dispatch bubbling input/change events for text fields.",
+  "steps": [
+    { "key": "shipment", "selector": "#quote-step-shipment", "continueAction": "[data-autofill-action=continue]" },
+    { "key": "contact", "selector": "#quote-step-contact", "backAction": "[data-autofill-action=back]", "continueAction": "[data-autofill-action=continue]" },
+    { "key": "review", "selector": "#quote-step-review", "backAction": "[data-autofill-action=back]", "submitAction": "[data-autofill-action=submit]" }
+  ],
+  "fieldSelectorTemplate": "[data-autofill-key=\"{key}\"]",
+  "fields": [
+    { "key": "service", "step": "shipment", "label": "Service required", "type": "combobox", "required": true, "options": ["Air Freight", "Ocean Freight", "Not Sure / Please Advise", "Freight Forwarding", "Warehousing & Distribution", "Customs Clearance", "E-commerce Logistics", "Other"] },
+    { "key": "mode", "step": "shipment", "label": "Preferred transport mode", "type": "combobox", "required": false, "condition": "Shown only when service is not Air Freight or Ocean Freight.", "options": ["Air Freight", "Ocean Freight", "Not Sure / Please Advise"] },
+    { "key": "originAddress", "step": "shipment", "label": "Pickup / Origin Address", "type": "text", "required": false, "validationGroup": "At least one of originAddress or originCity is required." },
+    { "key": "originCity", "step": "shipment", "label": "Origin City / Port / Pincode", "type": "text", "required": false, "validationGroup": "At least one of originAddress or originCity is required." },
+    { "key": "destinationAddress", "step": "shipment", "label": "Delivery / Destination Address", "type": "text", "required": false, "validationGroup": "At least one of destinationAddress or destinationCity is required." },
+    { "key": "destinationCity", "step": "shipment", "label": "Destination City / Port / Country", "type": "text", "required": false, "validationGroup": "At least one of destinationAddress or destinationCity is required." },
+    { "key": "originPostal", "step": "shipment", "label": "Origin Pincode / Postcode", "type": "text", "required": true, "condition": "Rendered and required for detailed Air/Ocean enquiries." },
+    { "key": "destinationPostal", "step": "shipment", "label": "Destination Pincode / Postcode", "type": "text", "required": true, "condition": "Rendered and required for detailed Air/Ocean enquiries." },
+    { "key": "pickup", "step": "shipment", "label": "Include pickup service", "type": "checkbox", "default": false },
+    { "key": "delivery", "step": "shipment", "label": "Include delivery service", "type": "checkbox", "default": false },
+    { "key": "cargo", "step": "shipment", "label": "Cargo type", "type": "combobox", "default": "General Cargo", "options": ["General Cargo", "Fragile Goods", "Perishable Goods", "Hazardous / Restricted Cargo (serviceability to be confirmed)", "Temperature-Controlled Cargo", "Oversized / Heavy Cargo", "Other"] },
+    { "key": "cargoOther", "step": "shipment", "label": "Describe cargo type", "type": "text", "required": true, "condition": "Rendered and required only when cargo is Other." },
+    { "key": "approxWeight", "step": "shipment", "label": "Approximate weight", "type": "text", "required": false },
+    { "key": "weightUnit", "step": "shipment", "label": "Weight unit", "type": "combobox", "default": "kg", "options": ["kg", "lb"] },
+    { "key": "approxVolume", "step": "shipment", "label": "Approximate volume", "type": "text", "required": false },
+    { "key": "volumeUnit", "step": "shipment", "label": "Volume unit", "type": "combobox", "default": "CBM", "options": ["CBM", "CFT"] },
+    { "key": "packages", "step": "shipment", "label": "Total quantity / packages", "type": "text", "required": false },
+    { "key": "frequency", "step": "shipment", "label": "Shipment frequency", "type": "combobox", "required": false, "options": ["One-time Shipment", "Daily", "Weekly", "Monthly", "Regular / Recurring", "Not Yet Decided"] },
+    { "key": "timeline", "step": "shipment", "label": "Expected timeline", "type": "combobox", "required": false, "options": ["As Soon As Possible", "Within 7 Days", "Within 15 Days", "Within 30 Days", "Flexible / No Fixed Date"] },
+    { "key": "date", "step": "shipment", "label": "Preferred shipment date (optional)", "type": "date", "required": false, "valueFormat": "YYYY-MM-DD" },
+    { "key": "measure", "step": "shipment", "label": "Measurement units", "type": "combobox", "default": "kg / cm", "condition": "Rendered for detailed Air/Ocean enquiries.", "options": ["kg / cm", "lb / inch"] },
+    { "key": "container_{index}", "step": "shipment", "label": "Container type checkbox", "type": "checkbox", "condition": "Ocean enquiries only; index 0-11; choose at least one.", "options": ["20 Feet Standard", "20 Feet High Cube", "40 Feet Standard", "40 Feet High Cube", "20 Feet Flat Rack With Sides", "20 Feet Flat Rack Without Sides", "40 Feet Flat Rack With Sides", "40 Feet Flat Rack Without Sides", "20 Feet Open Top", "40 Feet Open Top", "20 Feet Reefer", "40 Feet Reefer"] },
+    { "key": "containerQty_{index}", "step": "shipment", "label": "Selected container quantity", "type": "number", "min": 1, "required": true, "condition": "Ocean enquiries only; rendered for each checked container; must be a positive number." },
+    { "key": "quantity", "step": "shipment", "label": "Quantity", "type": "number", "required": true, "condition": "Detailed Air/Ocean enquiries; must be greater than zero." },
+    { "key": "weight", "step": "shipment", "label": "Weight", "type": "number", "required": true, "condition": "Detailed Air/Ocean enquiries; must be greater than zero; unit follows measure." },
+    { "key": "length", "step": "shipment", "label": "Length", "type": "number", "required": true, "condition": "Detailed Air/Ocean enquiries; must be greater than zero; unit follows measure." },
+    { "key": "width", "step": "shipment", "label": "Width", "type": "number", "required": true, "condition": "Detailed Air/Ocean enquiries; must be greater than zero; unit follows measure." },
+    { "key": "height", "step": "shipment", "label": "Height", "type": "number", "required": true, "condition": "Detailed Air/Ocean enquiries; must be greater than zero; unit follows measure." },
+    { "key": "commodity", "step": "shipment", "label": "Commodity", "type": "text", "required": false, "condition": "Detailed Air/Ocean enquiries." },
+    { "key": "incoterm", "step": "shipment", "label": "Incoterm", "type": "combobox", "required": true, "condition": "Detailed Air/Ocean enquiries.", "options": ["EXW", "FCA", "CPT", "CIP", "DAP", "DPU", "DDP", "FAS", "FOB", "CFR", "CIF"] },
+    { "key": "cargoNotes", "step": "shipment", "label": "Additional notes about cargo", "type": "textarea", "required": false, "condition": "Detailed Air/Ocean enquiries." },
+    { "key": "firstName", "step": "contact", "label": "Contact person / first name", "type": "text", "required": true },
+    { "key": "lastName", "step": "contact", "label": "Last name", "type": "text", "required": false },
+    { "key": "company", "step": "contact", "label": "Company / organization name", "type": "text", "required": true },
+    { "key": "countryCode", "step": "contact", "label": "Country calling code", "type": "combobox", "default": "+91", "options": ["+91", "+1", "+44", "+61", "+65", "+971", "+81", "+49"] },
+    { "key": "phone", "step": "contact", "label": "Phone / WhatsApp number", "type": "tel", "required": true, "validation": "7-15 digits after non-digit characters are removed." },
+    { "key": "email", "step": "contact", "label": "Business email", "type": "email", "required": false, "validation": "If supplied, must match a basic email address pattern." },
+    { "key": "businessAddress", "step": "contact", "label": "Location / business address", "type": "text", "required": false },
+    { "key": "additionalNotes", "step": "contact", "label": "Additional requirements", "type": "textarea", "required": false },
+    { "key": "consent", "step": "review", "label": "Contact consent confirmation", "type": "checkbox", "required": true }
+  ],
+  "comboboxIntegration": {
+    "selector": "button[data-autofill-key=\"{key}\"][role=combobox]",
+    "behavior": "Click the button, then click the visible [role=option] whose text matches the exact option. Search options appear for lists of 8 or more values. Do not assign a value to the button directly."
+  },
+  "textInputIntegration": {
+    "selector": "[data-autofill-key=\"{key}\"]",
+    "behavior": "Set the value through the native input/textarea value setter, then dispatch bubbling input and change events so React state updates."
+  },
+  "checkboxIntegration": {
+    "selector": "input[type=checkbox][data-autofill-key=\"{key}\"]",
+    "behavior": "Use click() or update checked through the native setter and dispatch bubbling input/change events."
+  },
+  "completion": "The final action opens a prefilled WhatsApp chat in a new tab; this form does not post to a website API or database."
+}
