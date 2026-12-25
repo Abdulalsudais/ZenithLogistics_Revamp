@@ -19,7 +19,7 @@ import {
   WHATSAPP_NUMBER,
 } from "../data/siteContent";
 import { Brand, Eyebrow } from "./ZenithPrimitives";
-import { HeroFlow } from "./HeroFlow";
+import { HeroControlTower } from "./HeroControlTower";
 import { FestivalMotionLayer } from "./FestivalMotionLayer";
 import { QuoteForm } from "./QuoteForm";
 import { OfficeMap } from "./OfficeMap";
@@ -157,7 +157,7 @@ export function Hero({ onQuote, festivalTheme }: { onQuote: () => void; festival
             </div>
           </div>
         </div>
-        <HeroFlow />
+        <HeroControlTower />
       </div>
     </section>
   );

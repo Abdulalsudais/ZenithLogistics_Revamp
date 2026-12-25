@@ -869,8 +869,6 @@ footer .container.footer-container-wide { width:min(1420px,calc(100% - 64px)); }
 
 /* 3D control-tower illustration and its four coordinated operation cards. */
 .control-tower-panel { min-height:430px; background:radial-gradient(ellipse at 50% 48%,rgba(198,228,246,.62),transparent 52%),linear-gradient(145deg,#fff,#eaf2f7); }
-.hero-legacy-logo { display:none!important; }
-.hero-control-tower-slot { width:100%; max-width:540px; }
 .control-tower-loading { position:absolute; top:50%; left:50%; width:150px; height:210px; transform:translate(-50%,-50%); }
 .control-tower-loading::before { content:""; position:absolute; bottom:12px; left:26px; width:98px; height:58px; border:5px solid #d7e5ed; border-bottom:9px solid #17394d; border-radius:10px 10px 4px 4px; background:repeating-linear-gradient(90deg,#c9e9ee 0 9px,#fff 9px 15px); box-shadow:0 15px 30px rgba(23,57,77,.12); }
 .control-tower-loading::after { content:""; position:absolute; top:8px; left:66px; width:24px; height:137px; border:4px solid #d7e5ed; border-radius:8px; background:linear-gradient(#c8e8e5 0 32%,#fff 32% 100%); box-shadow:0 0 24px rgba(5,155,121,.15); }
