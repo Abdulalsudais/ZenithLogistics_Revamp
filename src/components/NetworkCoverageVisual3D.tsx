@@ -30,9 +30,9 @@ function hubVector(lat: number, lon: number, radius = 1.22) {
   const latitude = THREE.MathUtils.degToRad(lat);
   const longitude = THREE.MathUtils.degToRad(lon);
   return new THREE.Vector3(
-    radius * Math.cos(latitude) * Math.sin(longitude),
-    radius * Math.sin(latitude),
     radius * Math.cos(latitude) * Math.cos(longitude),
+    radius * Math.sin(latitude),
+    -radius * Math.cos(latitude) * Math.sin(longitude),
   );
 }
 
@@ -108,6 +108,8 @@ export function NetworkCoverageVisual3D() {
 
     const globe = new THREE.Group();
     globe.rotation.z = THREE.MathUtils.degToRad(23.5);
+    // Face the prime meridian toward the camera; hub coordinates then align with the equirectangular texture.
+    globe.rotation.y = -Math.PI / 2;
     scene.add(globe);
     const earthGeometry = new THREE.SphereGeometry(1.22, 80, 56);
     const earthMaterial = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.92, metalness: 0.015 });

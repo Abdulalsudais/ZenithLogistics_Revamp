@@ -848,3 +848,18 @@ footer .container.footer-container-wide { width:min(1420px,calc(100% - 64px)); }
   .mode-rail { right:5%; bottom:17%; }
   .globe-static-fallback { width:min(60%,215px); }
 }
+/* Keep the mode badges in aligned outer columns, clear of the planet silhouette. */
+.mode-plane { top:23%; left:6.5%; right:auto; }
+.mode-ship { top:23%; right:6.5%; bottom:auto; left:auto; }
+.mode-truck { bottom:18%; left:6.5%; right:auto; }
+.mode-rail { right:6.5%; bottom:18%; top:auto; left:auto; }
+@media (max-width:980px) {
+  .mode-plane,.mode-truck { left:6%; }
+  .mode-ship,.mode-rail { right:6%; }
+}
+@media (max-width:620px) {
+  .mode-plane { top:24%; left:1%; }
+  .mode-ship { top:24%; right:1%; }
+  .mode-truck { bottom:17%; left:1%; }
+  .mode-rail { right:1%; bottom:17%; }
+}
