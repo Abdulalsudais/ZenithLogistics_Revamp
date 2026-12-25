@@ -866,3 +866,49 @@ footer .container.footer-container-wide { width:min(1420px,calc(100% - 64px)); }
   .mode-truck { bottom:17%; left:1%; }
   .mode-rail { right:1%; bottom:17%; }
 }
+
+/* 3D control-tower illustration and its four coordinated operation cards. */
+.control-tower-panel { min-height:430px; background:radial-gradient(ellipse at 50% 48%,rgba(198,228,246,.62),transparent 52%),linear-gradient(145deg,#fff,#eaf2f7); }
+.control-tower-stage { inset:38px 0 0; cursor:grab; }
+.control-tower-stage.is-dragging { cursor:grabbing; }
+.control-operation-card { position:absolute; z-index:4; display:grid; width:154px; min-height:47px; grid-template-columns:29px minmax(0,1fr); grid-template-rows:1fr 1fr; align-content:center; column-gap:7px; padding:7px 9px; border:1px solid rgba(72,120,151,.16); border-radius:13px; color:#17394d; background:rgba(255,255,255,.88); box-shadow:0 10px 24px rgba(23,57,77,.1),0 1px 0 rgba(255,255,255,.96) inset; opacity:0; }
+.control-operation-card > span { display:grid; width:28px; height:28px; grid-row:1 / 3; place-items:center; align-self:center; border-radius:9px; color:#174b70; background:linear-gradient(145deg,rgba(4,30,150,.1),rgba(5,150,105,.1)); }
+.control-operation-card strong { align-self:end; color:#17394d; font-size:9px; font-weight:800; line-height:1.2; white-space:nowrap; }
+.control-operation-card small { align-self:start; margin-top:2px; color:#628097; font-size:7px; font-weight:600; line-height:1.15; }
+.control-air { top:60px; left:13px; }
+.control-warehouse { top:60px; right:13px; }
+.control-ocean { bottom:12px; left:13px; }
+.control-road { right:13px; bottom:12px; }
+.coverage-globe-panel.is-visible .control-operation-card { animation:control-card-arrive .62s cubic-bezier(.2,.8,.2,1) forwards; }
+.coverage-globe-panel.is-visible .control-air { animation-delay:.05s; }
+.coverage-globe-panel.is-visible .control-warehouse { animation-delay:.16s; }
+.coverage-globe-panel.is-visible .control-ocean { animation-delay:.27s; }
+.coverage-globe-panel.is-visible .control-road { animation-delay:.38s; }
+.control-tower-fallback { position:absolute; z-index:1; top:49%; left:50%; width:100px; height:170px; transform:translate(-50%,-50%); }
+.control-tower-fallback::before { content:""; position:absolute; left:9px; bottom:7px; width:82px; height:51px; border:4px solid #d6e5ee; border-bottom:8px solid #17394d; border-radius:9px 9px 4px 4px; background:repeating-linear-gradient(90deg,#c7e8ef 0 8px,#fff 8px 13px); box-shadow:0 12px 26px rgba(23,57,77,.14); }
+.control-tower-fallback > span { position:absolute; z-index:1; left:39px; bottom:57px; width:23px; height:74px; border:3px solid #d5e4ed; background:linear-gradient(90deg,#fff,#d8ebf3); }
+.control-tower-fallback > b { position:absolute; z-index:2; top:5px; left:24px; width:54px; height:36px; border:4px solid #d6e6ed; border-radius:8px; background:linear-gradient(135deg,#b8e6e1,#f7fcff); box-shadow:0 0 16px rgba(5,155,121,.2); }
+.control-tower-fallback > i { position:absolute; top:-9px; left:48px; width:4px; height:17px; background:#17394d; }
+.control-tower-fallback > img { position:absolute; z-index:3; left:24px; bottom:12px; width:53px; height:39px; border:1px solid rgba(23,57,77,.1); object-fit:contain; background:#fff; }
+:root[data-color-mode="dark"] .control-tower-panel { background:radial-gradient(ellipse at 50% 48%,rgba(30,64,100,.58),transparent 52%),linear-gradient(145deg,#142137,#0e192a); }
+:root[data-color-mode="dark"] .control-operation-card { border-color:rgba(148,163,184,.2); color:#e2e8f0; background:rgba(17,28,48,.9); }
+:root[data-color-mode="dark"] .control-operation-card strong { color:#f1f5f9; }
+:root[data-color-mode="dark"] .control-operation-card small { color:#a9bad0; }
+@keyframes control-card-arrive { from { opacity:0; transform:translateY(7px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width:620px) {
+  .control-tower-panel { min-height:360px; border-radius:20px; }
+  .control-tower-stage { inset:37px 0 0; }
+  .control-operation-card { width:min(44%,154px); min-height:42px; grid-template-columns:25px minmax(0,1fr); column-gap:5px; padding:6px; border-radius:11px; }
+  .control-operation-card > span { width:24px; height:24px; border-radius:8px; }
+  .control-operation-card > span svg { width:13px; height:13px; }
+  .control-operation-card strong { font-size:7.5px; }
+  .control-operation-card small { font-size:6.5px; }
+  .control-air,.control-ocean { left:8px; }
+  .control-warehouse,.control-road { right:8px; }
+  .control-air,.control-warehouse { top:53px; }
+  .control-ocean,.control-road { bottom:10px; }
+  .globe-drag-hint { bottom:58px; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .coverage-globe-panel .control-operation-card { animation:none!important; opacity:1; }
+}
