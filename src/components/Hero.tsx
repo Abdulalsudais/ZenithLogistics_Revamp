@@ -1,5 +1,7 @@
-import React, { useState, useRef } from 'react';
+import React, { lazy, Suspense, useState, useRef } from 'react';
 import { ArrowUpRight, ChevronDown, Plane, Anchor, ShieldCheck, Compass, Sparkles } from 'lucide-react';
+
+const NetworkControlTower3D = lazy(() => import('./NetworkControlTower3D').then((module) => ({ default: module.NetworkControlTower3D })));
 
 interface HeroProps {
   onExploreServices: () => void;
@@ -118,15 +120,20 @@ export const Hero: React.FC<HeroProps> = ({ onExploreServices, onRequestQuote })
             </div>
           </div>
 
-          {/* Right Column: 3D Zenith Logo with Interactive Levitation & Transition (lg:col-span-5) */}
+          {/* Right Column: control tower in the hero; the Network section keeps its rotating globe. */}
           <div className="lg:col-span-5 flex items-center justify-center relative">
+            <div className="w-full max-w-[540px] hero-control-tower-slot">
+              <Suspense fallback={<div className="coverage-globe-panel control-tower-panel globe-loading-panel"><div className="coverage-globe-heading"><span>GLOBAL LOGISTICS CONTROL TOWER</span><i><b /> NETWORK CONNECTED</i></div><div className="control-tower-loading" /></div>}>
+                <NetworkControlTower3D />
+              </Suspense>
+            </div>
             <div
               ref={cardRef}
               onMouseMove={handleMouseMove}
               onMouseEnter={() => setIsHovered(true)}
               onMouseLeave={handleMouseLeave}
               onClick={onExploreServices}
-              className="relative cursor-pointer group select-none transition-transform duration-200 ease-out"
+              className="relative cursor-pointer group select-none transition-transform duration-200 ease-out hero-legacy-logo"
               style={{
                 perspective: 1000,
                 transform: `rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,

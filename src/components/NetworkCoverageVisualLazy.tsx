@@ -1,6 +1,6 @@
 import { lazy, Suspense, useEffect, useRef, useState } from 'react';
 
-const NetworkControlTower3D = lazy(() => import('./NetworkControlTower3D').then((module) => ({ default: module.NetworkControlTower3D })));
+const NetworkGlobe3D = lazy(() => import('./NetworkGlobe3D').then((module) => ({ default: module.NetworkCoverageVisual3D })));
 
 export function NetworkCoverageVisualLazy() {
   const wrapperRef = useRef<HTMLDivElement>(null);
@@ -24,6 +24,6 @@ export function NetworkCoverageVisualLazy() {
   }, []);
 
   return <div ref={wrapperRef} className="network-globe-lazy-slot">
-    {nearViewport ? <Suspense fallback={<div className="coverage-globe-panel globe-loading-panel"><div className="coverage-globe-heading"><span>GLOBAL LOGISTICS CONTROL TOWER</span><i><b /> NETWORK CONNECTED</i></div><div className="control-tower-loading" /></div>}><NetworkControlTower3D /></Suspense> : <div className="coverage-globe-panel globe-loading-panel"><div className="coverage-globe-heading"><span>GLOBAL LOGISTICS CONTROL TOWER</span><i><b /> NETWORK CONNECTED</i></div><div className="control-tower-loading" /></div>}
+    {nearViewport ? <Suspense fallback={<div className="coverage-globe-panel globe-loading-panel"><div className="coverage-globe-heading"><span>GLOBAL LOGISTICS NETWORK</span><i><b /> CONNECTED HUBS</i></div><div className="globe-loading-sphere" /></div>}><NetworkGlobe3D /></Suspense> : <div className="coverage-globe-panel globe-loading-panel"><div className="coverage-globe-heading"><span>GLOBAL LOGISTICS NETWORK</span><i><b /> CONNECTED HUBS</i></div><div className="globe-loading-sphere" /></div>}
   </div>;
 }
