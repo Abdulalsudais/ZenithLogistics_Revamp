@@ -1,0 +1,326 @@
+# Task: Make the Entire Zenith Logistics Application Fully Responsive Across All Devices
+
+## Objective
+
+Perform a complete responsive-design audit and implementation across the existing Zenith Logistics React + Vite application.
+
+The application currently has a polished desktop-first design with custom layouts, animations, interactive components, glassmorphism effects, logistics illustrations, forms and visual sections.
+
+The objective is to make the entire application responsive across mobile phones, tablets, laptops, desktops and large displays without compromising the existing design quality.
+
+This is not a redesign. Preserve the existing visual identity and improve how the current application adapts to different screen sizes.
+
+## 1. Initial Application Audit
+
+Before making changes:
+
+1. Inspect the complete project structure.
+2. Identify all pages, routes, sections and reusable components.
+3. Inspect global styles, CSS modules, component styles and design tokens.
+4. Identify fixed widths, fixed heights, absolute positioning, hardcoded margins and padding that may cause responsiveness issues.
+5. Identify horizontal overflow, clipped content and overlapping elements.
+6. Inspect all forms, dropdowns, navigation menus, cards, illustrations, animations and interactive elements.
+7. Identify components that have been designed exclusively for desktop screens.
+
+Create an internal implementation checklist and address the issues systematically.
+
+Do not stop after updating the homepage. The entire application must be covered.
+
+## 2. Responsive Breakpoint Strategy
+
+Establish a consistent responsive breakpoint system.
+
+Use the following as initial reference breakpoints, adjusting them where the actual component layout requires it:
+
+- Small mobile: 320px–374px
+- Standard mobile: 375px–479px
+- Large mobile: 480px–767px
+- Tablet: 768px–1023px
+- Laptop: 1024px–1439px
+- Desktop: 1440px–1919px
+- Large desktop: 1920px and above
+
+Use mobile-first CSS where practical.
+
+Prefer flexible layouts using:
+- CSS Grid
+- Flexbox
+- `minmax()`
+- `clamp()`
+- `min()`
+- `max()`
+- Responsive percentages
+- Appropriate `max-width` constraints
+
+Avoid unnecessary fixed pixel dimensions.
+
+Do not create excessive breakpoints when a flexible layout can solve the problem.
+
+## 3. Header and Navigation
+
+Make the entire header responsive.
+
+Desktop:
+- Preserve the current navigation layout.
+- Maintain existing spacing, logo size and navigation alignment.
+
+Tablet:
+- Adjust navigation spacing and typography.
+- Prevent navigation items from wrapping awkwardly.
+
+Mobile:
+- Implement a clean hamburger navigation if the existing navigation cannot fit comfortably.
+- Provide an accessible mobile navigation drawer or dropdown.
+- Ensure navigation links are touch-friendly.
+- Close the menu appropriately after navigation.
+- Prevent background scrolling when an overlay menu is open, where appropriate.
+
+Preserve existing navigation functionality and routing.
+
+## 4. Homepage and Hero Sections
+
+Review every hero section.
+
+Requirements:
+- Adapt headings, subtitles and descriptions.
+- Use fluid typography with `clamp()`.
+- Prevent text clipping and awkward line breaks.
+- Reposition images and illustrations according to screen size.
+- Stack content vertically where necessary.
+- Preserve CTA visibility and accessibility.
+- Ensure background images and gradients scale correctly.
+
+Do not simply shrink the desktop hero to fit mobile.
+
+Create layouts that feel intentionally designed for each device category.
+
+## 5. Global Logistics Control Tower and Other Illustrations
+
+Pay special attention to complex visual sections.
+
+For the Global Logistics Control Tower:
+
+Desktop:
+- Preserve the current central tower and surrounding four logistics assets.
+- Maintain the existing connection paths and floating information cards.
+
+Tablet:
+- Scale the visual composition proportionally.
+- Adjust the positions of the aircraft, warehouse, ship and truck.
+- Prevent image collisions and card overlaps.
+
+Mobile:
+- Avoid forcing the complete desktop composition into a narrow screen.
+- Create a suitable compact arrangement.
+- Consider a vertically stacked logistics composition with the tower and logistics modes.
+- Maintain the visual hierarchy and readability.
+- Ensure all assets remain visible without horizontal scrolling.
+
+Preserve existing animations and interactions wherever practical.
+
+Apply the same responsive review to other complex illustrations, animated backgrounds, maps and visual sections.
+
+## 6. Cards, Grids and Content Sections
+
+Review every card-based layout.
+
+Desktop:
+- Preserve the existing multi-column arrangements.
+
+Tablet:
+- Reduce the number of columns based on available width.
+
+Mobile:
+- Use single-column layouts or carefully selected two-column layouts.
+- Ensure cards have appropriate width and spacing.
+- Prevent text overflow.
+- Keep buttons and card content accessible.
+
+Do not use the same grid configuration across every section. Choose the layout according to the actual content.
+
+## 7. Forms and Input Components
+
+Make all forms responsive, including the Zenith quote/enquiry form.
+
+Review:
+- Text inputs
+- Email and telephone inputs
+- Number inputs
+- Searchable dropdowns
+- Select controls
+- Textareas
+- Checkboxes
+- Radio buttons
+- Date and time inputs
+- Validation messages
+- Multi-step form navigation
+- Review and submission sections
+
+Requirements:
+- Use full-width inputs on narrow screens where appropriate.
+- Prevent dropdown menus from overflowing the viewport.
+- Maintain consistent input heights and spacing.
+- Ensure labels and validation messages remain readable.
+- Make controls comfortable for touch interaction.
+- Ensure buttons fit the available width.
+- Preserve all existing form fields, state management, validation and submission logic.
+
+Do not remove, rename or change existing form field identifiers.
+
+Preserve the current WhatsApp enquiry integration.
+
+## 8. Typography and Spacing
+
+Introduce a consistent responsive typography and spacing system.
+
+Use fluid typography where appropriate.
+
+Example:
+
+`font-size: clamp(1rem, 1.5vw, 1.25rem);`
+
+Review:
+- Main headings
+- Section headings
+- Subheadings
+- Body text
+- Navigation text
+- Card titles
+- Buttons
+- Form labels
+- Captions
+
+Ensure sufficient line height and readable text sizes across devices.
+
+Avoid excessive whitespace on mobile while maintaining the premium appearance.
+
+## 9. Images, Backgrounds and Media
+
+Review all images and media elements.
+
+Requirements:
+- Maintain correct aspect ratios.
+- Use `object-fit` appropriately.
+- Prevent image stretching.
+- Prevent unwanted cropping.
+- Adjust background positioning across breakpoints.
+- Ensure transparent 3D assets remain properly positioned.
+- Optimise large images where practical.
+- Prevent images from causing layout shifts.
+
+Review all decorative background elements to ensure they do not cover interactive content.
+
+## 10. Animations and Interactions
+
+Preserve the existing animation experience.
+
+Review:
+- Scroll animations
+- Floating elements
+- Parallax effects
+- Hover interactions
+- 3D illustrations
+- Rotating elements
+- Animated backgrounds
+- Page transitions
+
+Requirements:
+- Prevent animations from causing horizontal overflow.
+- Adapt animation distances and scale for smaller screens.
+- Avoid hover-only functionality on touch devices.
+- Ensure interactive elements work with touch input.
+- Respect `prefers-reduced-motion`.
+- Avoid expensive continuous animations on low-powered mobile devices.
+
+Do not unnecessarily remove animations simply because the viewport is smaller.
+
+## 11. Footer and Secondary Sections
+
+Review the entire footer and all secondary sections.
+
+Ensure:
+- Footer columns stack appropriately.
+- Contact details remain readable.
+- Social icons are touch-friendly.
+- Links have appropriate spacing.
+- No content is clipped.
+- All sections maintain consistent horizontal padding.
+
+## 12. Accessibility and Touch Experience
+
+Validate:
+
+- Appropriate semantic HTML.
+- Keyboard navigation.
+- Visible focus indicators.
+- Accessible navigation controls.
+- Sufficient text contrast.
+- Appropriate touch target sizes (ideally around 44 × 44 CSS pixels).
+- No interactions dependent exclusively on hover.
+- Correct behaviour at browser zoom levels.
+
+## 13. Technical Implementation Rules
+
+- Reuse existing components and styling conventions.
+- Maintain the existing React architecture.
+- Avoid unnecessary dependencies.
+- Do not duplicate components just to support different screen sizes.
+- Prefer responsive CSS over JavaScript viewport detection.
+- Use JavaScript only when an actual interaction or structural behaviour requires it.
+- Avoid excessive absolute positioning.
+- Avoid hardcoded viewport-specific dimensions.
+- Preserve existing functionality and application state.
+- Do not modify business logic, API integrations or routing.
+- Keep the existing colour palette, branding, visual language and design system.
+
+## 14. Responsive Testing and Validation
+
+Test the application at the following viewport sizes:
+
+| Device profile | Width | Height |
+|---|---:|---:|
+| Small mobile | 320px | 640px |
+| Mobile | 375px | 812px |
+| Large mobile | 430px | 932px |
+| Tablet portrait | 768px | 1024px |
+| Tablet landscape | 1024px | 768px |
+| Laptop | 1366px | 768px |
+| Desktop | 1440px | 900px |
+| Large desktop | 1920px | 1080px |
+
+For every route and major section, validate:
+
+- No unintended horizontal scrolling.
+- No overlapping elements.
+- No clipped text or images.
+- No broken navigation.
+- No inaccessible controls.
+- No broken forms.
+- No unexpected layout shifts.
+- No animation-related overflow.
+- No regressions in desktop presentation.
+
+Use browser developer tools or available browser automation to inspect actual rendered layouts rather than relying exclusively on CSS assumptions.
+
+Run the production build and resolve any errors introduced by the implementation.
+
+## 15. Final Deliverables
+
+After completing the work, provide:
+
+1. Summary of responsive improvements.
+2. List of components and pages modified.
+3. Breakpoints implemented.
+4. Any components that required significant structural changes.
+5. Responsive testing results.
+6. Remaining issues, if any.
+
+## Final Design Expectation
+
+The Zenith Logistics application should feel like a professionally designed responsive product on every screen.
+
+The mobile experience must not look like a compressed desktop website.
+
+Maintain the existing premium visual identity, smooth interactions, sophisticated animations, clean typography and consistent spacing while adapting the layout intelligently to each device.
+
+Prioritise usability, visual consistency, performance and maintainability.

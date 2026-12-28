@@ -101,6 +101,7 @@ export function ZenithNavbar({
                   <option value="diwali">Diwali</option><option value="holi">Holi</option><option value="independence">Independence Day</option>
                   <option value="republic">Republic Day</option><option value="ramadan">Ramadan</option><option value="eid-fitr">Eid al-Fitr</option>
                   <option value="eid-adha">Eid al-Adha / Bakrid</option><option value="pongal">Pongal</option><option value="christmas">Christmas</option>
+                  <option value="new-year">New Year</option>
                 </optgroup>
               </select>
             </label>
@@ -126,6 +127,7 @@ export function ZenithNavbar({
                 <option value="eid-adha">Eid al-Adha / Bakrid</option>
                 <option value="pongal">Pongal</option>
                 <option value="christmas">Christmas</option>
+                <option value="new-year">New Year</option>
               </optgroup>
             </select>
           </label>
@@ -156,7 +158,7 @@ export function ZenithNavbar({
   );
 }
 
-export function Hero({ onQuote, festivalTheme }: { onQuote: () => void; festivalTheme: FestivalThemeId | null }) {
+export function Hero({ onQuote, festivalTheme, festivalYear }: { onQuote: () => void; festivalTheme: FestivalThemeId | null; festivalYear?: string }) {
   return (
     <section className="hero" id="home">
       <div className="hero-rings" />
@@ -164,6 +166,7 @@ export function Hero({ onQuote, festivalTheme }: { onQuote: () => void; festival
       <div className="container hero-grid">
         <div className="hero-copy-block">
           <Eyebrow>Driven by precision. Delivered with care.</Eyebrow>
+          {festivalTheme === 'new-year' && festivalYear && <div className="new-year-date" aria-label={`New Year's Day, January 1, ${festivalYear}`}><span>NEW YEAR'S DAY</span><strong>JAN 1, {festivalYear}</strong></div>}
           <h1>
             We don&apos;t deliver cargo, <em>we deliver trust.</em>
           </h1>

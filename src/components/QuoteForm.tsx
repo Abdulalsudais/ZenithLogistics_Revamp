@@ -1,6 +1,7 @@
-import { memo, useCallback, useState } from 'react';
+import { memo, useCallback, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Package, Plane, Ship } from 'lucide-react';
 import { WHATSAPP_NUMBER } from '../data/siteContent';
+import { EnquiryApiError, submitEnquiry } from '../services/enquiryService';
 import { FormSelect } from './FormSelect';
 
 type Values = Record<string, string | boolean>;
@@ -36,6 +37,9 @@ export function QuoteForm({ selectedService }: { selectedService: string }) {
   const [step, setStep] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [handoff, setHandoff] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submissionError, setSubmissionError] = useState('');
+  const submissionLock = useRef(false);
   const set = useCallback((key: string, value: string | boolean) => { setValues((old) => ({ ...old, [key]: value })); setErrors((old) => { const next = { ...old }; delete next[key]; return next; }); }, []);
   const service = String(values.service);
   const air = service === 'Air Freight' || (service !== 'Ocean Freight' && values.mode === 'Air Freight');
@@ -75,8 +79,11 @@ export function QuoteForm({ selectedService }: { selectedService: string }) {
   const continueStep = () => { if (validate()) { setStep((s) => Math.min(2, s + 1)); setErrors({}); } };
   const edit = (to: number) => { setStep(to); setErrors({}); };
 
-  const send = () => {
-    if (!validate()) return;
+  const send = async () => {
+    if (submissionLock.current || !validate()) return;
+    submissionLock.current = true;
+    setIsSubmitting(true);
+    setSubmissionError('');
     const chosen = containers.flatMap((item, i) => values['container_' + i] ? [item + ' x ' + values['containerQty_' + i]] : []);
     const rows = [
       'Hello Zenith Logistics, I would like to discuss a freight quotation.', '',
@@ -94,8 +101,19 @@ export function QuoteForm({ selectedService }: { selectedService: string }) {
       'Contact: ' + values.firstName + ' ' + values.lastName, 'Company: ' + values.company,
       'Phone: ' + values.countryCode + ' ' + values.phone, 'Email: ' + (values.email || 'Not provided'), 'Business address: ' + (values.businessAddress || 'Not provided'),
     ].filter(Boolean).join('\n');
-    window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(rows), '_blank', 'noopener,noreferrer');
-    setHandoff(true);
+    try {
+      // Open WhatsApp during the click event so browser popup blockers do not break the existing handoff.
+      window.open('https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(rows), '_blank', 'noopener,noreferrer');
+      await submitEnquiry({ ...values });
+    } catch (error) {
+      setSubmissionError(error instanceof EnquiryApiError
+        ? error.message
+        : 'The enquiry service could not confirm this request. Your WhatsApp message is still prepared.');
+    } finally {
+      submissionLock.current = false;
+      setIsSubmitting(false);
+      setHandoff(true);
+    }
   };
 
   const routing: Spec[] = [
@@ -126,7 +144,7 @@ export function QuoteForm({ selectedService }: { selectedService: string }) {
   const reviewPairs: [string, string][] = [['Service', service], ['Preferred mode', String(values.mode || 'Not specified')], ['Origin', [values.originAddress, values.originCity, values.originPostal].filter(Boolean).join(', ')], ['Destination', [values.destinationAddress, values.destinationCity, values.destinationPostal].filter(Boolean).join(', ')], ['Cargo type', String(values.cargo) + (values.cargoOther ? ': ' + values.cargoOther : '')], ['Approx weight / volume', String(values.approxWeight || 'Not provided') + ' ' + values.weightUnit + '; ' + String(values.approxVolume || 'Not provided') + ' ' + values.volumeUnit], ['Packages', String(values.packages || 'Not provided')], ['Frequency / timeline', String(values.frequency || 'Not provided') + ' / ' + String(values.timeline || 'Not provided')]];
   const selectedContainers = containers.flatMap((item, i) => values['container_' + i] ? [item + ' × ' + values['containerQty_' + i]] : []);
 
-  return <div className="quote-card" id="zenith-quote-form" data-autofill-form="zenith-quote">{handoff ? <div className="quote-handoff"><div className="quote-handoff-icon"><Check size={26} /></div><h3>Your enquiry is ready in WhatsApp</h3><p>Review the prefilled message and send it to contact Zenith Logistics. This website has not submitted or stored your enquiry.</p><button className="button button-light" data-autofill-action="return-to-enquiry" onClick={() => setHandoff(false)}>Return to your enquiry</button></div> : <>
+  return <div className="quote-card" id="zenith-quote-form" data-autofill-form="zenith-quote">{handoff ? <div className="quote-handoff"><div className="quote-handoff-icon"><Check size={26} /></div><h3>Your enquiry is ready in WhatsApp</h3>{submissionError ? <div className="quote-api-notice is-error" role="alert"><strong>The enquiry API could not confirm this request.</strong><p>{submissionError} Your WhatsApp message is still prepared, so you can send your enquiry directly.</p></div> : <p>The API acknowledged this request, but it does not currently store enquiries or notify sales. Review and send the prefilled WhatsApp message to contact Zenith Logistics.</p>}<button className="button button-light" data-autofill-action="return-to-enquiry" onClick={() => { setHandoff(false); setSubmissionError(''); }}>Return to your enquiry</button></div> : <>
     <div className="quote-stepper">{['Shipment & cargo', 'Business contact', 'Review & submit'].map((title, i) => <button type="button" key={title} onClick={() => i < step && edit(i)} className={'quote-step ' + (i === step ? 'current' : '') + (i < step ? ' complete' : '')}><span>{i < step ? <Check size={14} /> : i + 1}</span><b>{title}</b></button>)}</div><div className="quote-progress"><i style={{ width: ((step + 1) * 100 / 3) + '%' }} /></div>
     {step === 0 && <section id="quote-step-shipment" data-autofill-step="shipment" className="quote-step-panel">{serviceSection}</section>}
     {step === 1 && <section id="quote-step-contact" data-autofill-step="contact" className="quote-step-panel"><div className="form-section-title">Your business contact details</div><p className="quote-step-intro">Who should Zenith contact about this freight enquiry?</p><div className="form-grid">
@@ -140,7 +158,7 @@ export function QuoteForm({ selectedService }: { selectedService: string }) {
       {detailed && <ReviewGroup title={air ? 'Air freight details' : 'Ocean freight details'} onEdit={() => edit(0)} entries={[...(ocean ? [['Containers', selectedContainers.join(', ') || 'None selected'] as [string, string]] : []), ['Quantity / weight', String(values.quantity) + ' / ' + String(values.weight) + ' ' + (String(values.measure).startsWith('kg') ? 'kg' : 'lb')], ['Dimensions', [values.length || '—', values.width || '—', values.height || '—'].join(' × ') + ' ' + (String(values.measure).endsWith('cm') ? 'cm' : 'inch')], ['Commodity / Incoterm', String(values.commodity || 'Not provided') + ' / ' + String(values.incoterm)], ['Cargo notes', String(values.cargoNotes || 'None')]]} />}
       <ReviewGroup title="Business contact" onEdit={() => edit(1)} entries={ [['Contact', String(values.firstName) + ' ' + String(values.lastName)], ['Company', String(values.company)], ['Phone', String(values.countryCode) + ' ' + String(values.phone)], ['Email', String(values.email || 'Not provided')], ['Business address', String(values.businessAddress || 'Not provided')], ['Additional requirements', String(values.additionalNotes || 'None')]] } />
     </div><label htmlFor="quote-consent" className={'quote-consent ' + (errors.consent ? 'has-error' : '')}><input id="quote-consent" name="consent" data-autofill-key="consent" type="checkbox" checked={Boolean(values.consent)} aria-invalid={Boolean(errors.consent)} onChange={(e) => set('consent', e.target.checked)} /><span>I confirm that the information provided is accurate and authorise Zenith Logistics representatives to contact me regarding this freight enquiry.</span></label>{errors.consent && <small className="field-error">{errors.consent}</small>}</section>}
-    <div className="quote-form-actions">{step > 0 ? <button type="button" data-autofill-action="back" className="button button-light" onClick={() => edit(step - 1)}><ArrowLeft size={15} /> Back</button> : <span className="required-note">* Required fields</span>}{step < 2 ? <button type="button" data-autofill-action="continue" className="button button-primary" onClick={continueStep}>Continue <ArrowRight size={15} /></button> : <button type="button" data-autofill-action="submit" className="button button-primary" onClick={send}>Submit Quotation Request <ArrowUpRight size={15} /></button>}</div>
+    <div className="quote-form-actions">{step > 0 ? <button type="button" data-autofill-action="back" className="button button-light" onClick={() => edit(step - 1)}><ArrowLeft size={15} /> Back</button> : <span className="required-note">* Required fields</span>}{step < 2 ? <button type="button" data-autofill-action="continue" className="button button-primary" onClick={continueStep}>Continue <ArrowRight size={15} /></button> : <button type="button" data-autofill-action="submit" className="button button-primary" onClick={send} disabled={isSubmitting} aria-busy={isSubmitting}>{isSubmitting ? 'Sending enquiry…' : <>Submit Quotation Request <ArrowUpRight size={15} /></>}</button>}</div>
   </>}</div>;
 }
 

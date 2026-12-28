@@ -54,6 +54,15 @@ function ChristmasMotion() {
   return <div className="christmas-snow" aria-hidden="true">{Array.from({ length: 14 }, (_, i) => <i className={`snowflake snow-${i + 1}`} key={i}>{String.fromCharCode(10052)}</i>)}</div>;
 }
 
+function NewYearMotion() {
+  const rays = 'M60 7v22 M60 91v22 M7 60h22 M91 60h22 M22 22l16 16 M82 82l16 16 M98 22 82 38 M38 82 22 98';
+  return <div className="new-year-scene">
+    <svg className="new-year-firework new-year-firework-one" viewBox="0 0 120 120"><g className="new-year-rays"><path d={rays} /><circle cx="60" cy="60" r="4" /></g></svg>
+    <svg className="new-year-firework new-year-firework-two" viewBox="0 0 120 120"><g className="new-year-rays"><path d={rays} /><circle cx="60" cy="60" r="4" /></g></svg>
+    <div className="new-year-particles">{Array.from({ length: 3 }, (_, burst) => <span className={`new-year-burst new-year-burst-${burst + 1}`} key={burst}>{Array.from({ length: 8 }, (_, particle) => <i key={particle} />)}</span>)}</div>
+  </div>;
+}
+
 function FestivalArtwork({ theme }: { theme: FestivalThemeId }) {
   switch (theme) {
     case 'diwali': return <DiwaliMotion />;
@@ -65,6 +74,7 @@ function FestivalArtwork({ theme }: { theme: FestivalThemeId }) {
     case 'eid-adha': return <EidAdhaMotion />;
     case 'pongal': return <PongalMotion />;
     case 'christmas': return <ChristmasMotion />;
+    case 'new-year': return null;
   }
 }
 
@@ -77,13 +87,21 @@ function GlobalArtwork({ theme }: { theme: FestivalThemeId }) {
     case 'ramadan': return <div className="festival-nav-decoration festival-nav-ramadan"><LanternMotion /></div>;
     case 'eid-adha': return <div className="festival-nav-decoration festival-nav-eid-adha"><EidAdhaMotion /></div>;
     case 'pongal': return <div className="festival-nav-decoration festival-nav-pongal"><PongalMotion /></div>;
+    case 'new-year': return <NewYearMotion />;
     default: return null;
   }
 }
 
 export function FestivalMotionLayer({ themeId, scope = 'global' }: { themeId: FestivalThemeId | null; scope?: 'global' | 'hero' }) {
   const [layers, setLayers] = useState<MotionLayer[]>(() => themeId ? [{ key: themeId, theme: themeId, exiting: false }] : []);
+  const [pageVisible, setPageVisible] = useState(() => document.visibilityState === 'visible');
   const currentTheme = useRef(themeId);
+
+  useEffect(() => {
+    const updateVisibility = () => setPageVisible(document.visibilityState === 'visible');
+    document.addEventListener('visibilitychange', updateVisibility);
+    return () => document.removeEventListener('visibilitychange', updateVisibility);
+  }, []);
 
   useEffect(() => {
     if (currentTheme.current === themeId) return;
@@ -96,7 +114,7 @@ export function FestivalMotionLayer({ themeId, scope = 'global' }: { themeId: Fe
     return () => window.clearTimeout(timer);
   }, [themeId]);
 
-  return <div className={`festival-motion-stack festival-motion-${scope}`} aria-hidden="true">
+  return <div className={`festival-motion-stack festival-motion-${scope} ${pageVisible ? '' : 'is-page-hidden'}`} aria-hidden="true">
     {layers.map((layer) => <div key={layer.key} className={`festival-motion-layer ${layer.exiting ? 'is-exiting' : 'is-entering'}`}>
       {scope === 'global' ? <GlobalArtwork theme={layer.theme} /> : <FestivalArtwork theme={layer.theme} />}
     </div>)}

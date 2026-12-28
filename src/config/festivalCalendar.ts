@@ -1,6 +1,6 @@
 import { islamicFestivalCalendar, type DateStatus } from './islamicFestivalCalendar';
 
-export type FestivalThemeId = 'diwali' | 'holi' | 'independence' | 'republic' | 'ramadan' | 'eid-fitr' | 'eid-adha' | 'pongal' | 'christmas';
+export type FestivalThemeId = 'diwali' | 'holi' | 'independence' | 'republic' | 'ramadan' | 'eid-fitr' | 'eid-adha' | 'pongal' | 'christmas' | 'new-year';
 
 export interface FestivalOccurrence {
   id: string;
@@ -22,7 +22,7 @@ export interface FestivalTheme {
   background: string;
   glow: string;
   text: string;
-  animation: 'lights' | 'powder' | 'ribbon' | 'chakra' | 'lanterns' | 'harvest' | 'snow';
+  animation: 'lights' | 'powder' | 'ribbon' | 'chakra' | 'lanterns' | 'harvest' | 'snow' | 'new-year';
 }
 
 export const festivalThemes: Record<FestivalThemeId, FestivalTheme> = {
@@ -35,6 +35,7 @@ export const festivalThemes: Record<FestivalThemeId, FestivalTheme> = {
   'eid-adha': { primary: '#047857', secondary: '#d4a72c', accent: '#f8faf5', background: '#f5f9f4', glow: 'rgba(5,150,105,.15)', text: '#17394d', animation: 'lanterns' },
   pongal: { primary: '#a54b12', secondary: '#15803d', accent: '#facc15', background: '#fff9eb', glow: 'rgba(234,146,26,.18)', text: '#17394d', animation: 'harvest' },
   christmas: { primary: '#b42332', secondary: '#16734b', accent: '#f3d77a', background: '#fff8f7', glow: 'rgba(190,35,54,.16)', text: '#17394d', animation: 'snow' },
+  'new-year': { primary: '#102746', secondary: '#D8B56D', accent: '#F2DCA6', background: '#071426', glow: 'rgba(216,181,109,.18)', text: '#f8fafc', animation: 'new-year' },
 };
 
 const diwaliDates = ['2027-10-29','2028-10-17','2029-11-05','2030-10-26','2031-11-14','2032-11-02','2033-10-22','2034-11-10','2035-10-30','2036-10-18'];
@@ -58,3 +59,15 @@ export const festivalCalendar: FestivalOccurrence[] = [
     ...year.eidAlAdha.map((event) => ({ id: `eid-adha-${event.date}`, name: 'Eid al-Adha / Bakrid', date: event.date, themeId: 'eid-adha' as const, greeting: 'Eid Mubarak!', priority: 105, status: event.status, source: event.source, note: event.note })),
   ]),
 ];
+
+export function createNewYearOccurrence(year: number): FestivalOccurrence {
+  return {
+    id: `new-year-${year}`,
+    name: `New Year Celebration ${year}`,
+    date: `${year}-01-01`,
+    themeId: 'new-year',
+    greeting: `Happy New Year ${year}!`,
+    priority: 55,
+    status: 'confirmed',
+  };
+}

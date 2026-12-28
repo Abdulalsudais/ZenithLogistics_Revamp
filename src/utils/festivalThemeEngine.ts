@@ -1,4 +1,4 @@
-import { festivalCalendar, festivalThemes, type FestivalOccurrence, type FestivalThemeId } from '../config/festivalCalendar';
+import { createNewYearOccurrence, festivalCalendar, festivalThemes, type FestivalOccurrence, type FestivalThemeId } from '../config/festivalCalendar';
 
 export interface ActiveFestival {
   festival: FestivalOccurrence;
@@ -22,7 +22,9 @@ export function addCalendarDays(date: string, days: number): string {
 }
 
 export function evaluateFestival(date = getIndiaDate(), calendar = festivalCalendar): ActiveFestival | null {
-  const active = calendar.flatMap((festival) => {
+  const currentYear = Number(date.slice(0, 4));
+  const yearlyCalendar = [...calendar, createNewYearOccurrence(currentYear), createNewYearOccurrence(currentYear + 1)];
+  const active = yearlyCalendar.flatMap((festival) => {
     const activationStart = addCalendarDays(festival.date, -4);
     const activationEnd = addCalendarDays(festival.endDate ?? festival.date, 2);
     return date >= activationStart && date <= activationEnd

@@ -52,7 +52,7 @@ export default function App() {
     {activeFestival && <FestivalGreeting key={activeFestival.festival.id} active={activeFestival} />}
     <FestivalMotionLayer themeId={activeFestival?.festival.themeId ?? null} />
     <main>
-      <Hero onQuote={() => goToQuote()} festivalTheme={activeFestival?.festival.themeId ?? null} />
+      <Hero onQuote={() => goToQuote()} festivalTheme={activeFestival?.festival.themeId ?? null} festivalYear={activeFestival?.festival.date.slice(0, 4)} />
       <GlobalStats />
       <TrustStrip />
       <ServicesSection onQuote={goToQuote} />

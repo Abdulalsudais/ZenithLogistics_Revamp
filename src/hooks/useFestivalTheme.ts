@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { festivalCalendar, festivalThemes, type FestivalThemeId } from '../config/festivalCalendar';
-import { evaluateFestival, millisecondsUntilIndiaMidnight, type ActiveFestival } from '../utils/festivalThemeEngine';
+import { createNewYearOccurrence, festivalCalendar, festivalThemes, type FestivalThemeId } from '../config/festivalCalendar';
+import { evaluateFestival, getIndiaDate, millisecondsUntilIndiaMidnight, type ActiveFestival } from '../utils/festivalThemeEngine';
 
 export type FestivalThemePreview = 'automatic' | 'default' | FestivalThemeId;
 export type ColorMode = 'light' | 'dark';
@@ -30,7 +30,12 @@ export function useFestivalTheme(preview: FestivalThemePreview = 'automatic'): A
   }, []);
 
   const active = preview === 'automatic' ? calendarFestival : preview === 'default' ? null : (() => {
-    const template = festivalCalendar.find((festival) => festival.themeId === preview);
+    const previewDate = getIndiaDate();
+    const year = Number(previewDate.slice(0, 4));
+    const newYear = preview === 'new-year'
+      ? createNewYearOccurrence(previewDate <= `${year}-01-03` ? year : year + 1)
+      : null;
+    const template = newYear ?? festivalCalendar.find((festival) => festival.themeId === preview);
     if (template) {
       const festival = { ...template, id: `preview-${preview}`, name: preview === 'eid-fitr' ? 'Eid al-Fitr' : preview === 'eid-adha' ? 'Eid al-Adha / Bakrid' : template.name };
       return { festival, theme: festivalThemes[preview], activationStart: '', activationEnd: '' };

@@ -3,8 +3,8 @@ import { Boxes, MapPin, MessageCircle, Plane, Send, ShieldCheck, Ship, ShoppingC
 export const WHATSAPP_NUMBER = '918438185811';
 
 export const globalStatistics = [
-  { value: 25, suffix: '+', label: 'Countries Served', supporting: 'Global Reach', icon: 'countries' },
-  { value: 100, suffix: '+', label: 'Destinations Covered', supporting: 'Worldwide Connectivity', icon: 'destinations' },
+  { value: 100, suffix: '+', label: 'Countries Served', supporting: 'Global Reach', icon: 'countries' },
+  { value: 1000, suffix: '+', label: 'Destinations Covered', supporting: 'Worldwide Connectivity', icon: 'destinations' },
   { value: 1200, suffix: '+', label: 'Shipments Handled', supporting: 'Operational Experience', icon: 'shipments' },
   { value: 4, suffix: '', label: 'Transport Modes', supporting: 'Air · Ocean · Road · Rail', icon: 'modes' },
 ] as const;
